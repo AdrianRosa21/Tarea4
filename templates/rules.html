@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Decisiones explícitas</p>
+    <h1>Modelo y reglas de normalización</h1>
+    <p>Estas reglas provienen de <code>config/rules.json</code>, no están ocultas en la interfaz.</p>
+  </div>
+</section>
+
+<section class="two-columns">
+  <article class="panel">
+    <p class="eyebrow">Esquema final</p>
+    <h2>Transacción normalizada</h2>
+    <dl class="definition-list">
+      {% for field, description in rules.normalized_schema.items() %}
+        <div>
+          <dt>{{ field }}</dt>
+          <dd>{{ description }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </article>
+
+  <article class="panel">
+    <p class="eyebrow">Validez</p>
+    <h2>Criterios</h2>
+    <ul class="readable-list">
+      <li>Monto mínimo: {{ "%.2f" | format(rules.validation.minimum_amount) }}</li>
+      <li>Monedas: {{ rules.supported_currencies | join(", ") }}</li>
+      <li>Fechas sin zona: {{ rules.validation.assume_timezone_for_naive_dates }}</li>
+      <li>Inválidos conservados: {{ "Sí" if rules.validation.keep_invalid_records else "No" }}</li>
+      <li>Duplicados: misma fuente + mismo ID</li>
+    </ul>
+  </article>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Detección y transformación</p>
+  <h2>Fuentes soportadas</h2>
+  <div class="source-grid">
+    {% for key, source in rules.sources.items() %}
+      <article class="source-card">
+        <span>{{ key }}</span>
+        <h3>{{ source.label }}</h3>
+        <p><strong>Firma:</strong> {{ source.signature_fields | join(", ") }}</p>
+        <p><strong>Monto:</strong> {{ source.amount_mode }}</p>
+        <p><strong>Moneda:</strong> {{ source.currency_mode }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Estados comunes</p>
+  <h2>Mapeo de estados</h2>
+  <div class="mapping-grid">
+    {% for normalized, aliases in rules.status_mapping.items() %}
+      <article>
+        <span class="status {{ normalized | lower }}">{{ normalized }}</span>
+        <p>{{ aliases | join(", ") }}</p>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="panel">
+  <p class="eyebrow">Fechas aceptadas</p>
+  <h2>Formatos adicionales</h2>
+  <div class="code-list">
+    {% for date_format in rules.date_formats %}
+      <code>{{ date_format }}</code>
+    {% endfor %}
+  </div>
+  <p class="hint">También se intenta ISO-8601 mediante la biblioteca estándar de Python.</p>
+</section>
+{% endblock %}

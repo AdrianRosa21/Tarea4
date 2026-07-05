@@ -1,0 +1,22 @@
+[
+  {
+    "id": "alpha-100",
+    "amount": "75.25",
+    "currency": "usd",
+    "timestamp": "2025-04-01 08:00:00",
+    "status": "approved"
+  },
+  {
+    "transaction_id": "beta-200",
+    "total": 12345,
+    "currency_code": "EUR",
+    "created_at": "01/04/2025 09:30",
+    "state": "OK"
+  },
+  {
+    "ref": "gamma-300",
+    "amount": "£1.250,50",
+    "date": "2025-04-01T12:00:00Z",
+    "result": "pending"
+  }
+]

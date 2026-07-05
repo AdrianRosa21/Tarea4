@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Exploración interactiva</p>
+    <h1>Transacciones válidas</h1>
+    <p>Mostrando {{ transactions | length }} de {{ total_valid }} registros válidos.</p>
+  </div>
+  <a class="button" href="{{ url_for('export_valid_csv') }}">Exportar CSV</a>
+</section>
+
+<section class="panel">
+  <form class="filters" method="get">
+    <label>
+      Buscar ID o fuente
+      <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Ej. tx_001">
+    </label>
+    <label>
+      Estado
+      <select name="status">
+        <option value="">Todos</option>
+        {% for status in statuses %}
+          <option value="{{ status }}" {{ 'selected' if request.args.get('status') == status else '' }}>{{ status }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Moneda
+      <select name="currency">
+        <option value="">Todas</option>
+        {% for currency in currencies %}
+          <option value="{{ currency }}" {{ 'selected' if request.args.get('currency') == currency else '' }}>{{ currency }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Fuente
+      <select name="source">
+        <option value="">Todas</option>
+        {% for key, config in sources.items() %}
+          <option value="{{ key }}" {{ 'selected' if request.args.get('source') == key else '' }}>{{ config.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>
+      Monto mínimo
+      <input type="number" step="0.01" name="min_amount" value="{{ request.args.get('min_amount', '') }}">
+    </label>
+    <label>
+      Monto máximo
+      <input type="number" step="0.01" name="max_amount" value="{{ request.args.get('max_amount', '') }}">
+    </label>
+    <label>
+      Desde
+      <input type="date" name="start_date" value="{{ request.args.get('start_date', '') }}">
+    </label>
+    <label>
+      Hasta
+      <input type="date" name="end_date" value="{{ request.args.get('end_date', '') }}">
+    </label>
+    <div class="filter-actions">
+      <button type="submit">Aplicar filtros</button>
+      <a class="button secondary" href="{{ url_for('transactions') }}">Limpiar</a>
+    </div>
+  </form>
+
+  {% for error in filter_errors %}
+    <div class="alert error">{{ error }}</div>
+  {% endfor %}
+</section>
+
+<section class="panel">
+  {% if transactions %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Monto</th>
+            <th>Moneda</th>
+            <th>Fecha UTC</th>
+            <th>Estado</th>
+            <th>Fuente</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in transactions %}
+            <tr>
+              <td><code>{{ item.id }}</code></td>
+              <td>{{ "%.2f" | format(item.amount) }}</td>
+              <td>{{ item.currency }}</td>
+              <td>{{ item.timestamp }}</td>
+              <td><span class="status {{ item.status | lower }}">{{ item.status }}</span></td>
+              <td>{{ sources[item.source].label }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">Ningún registro coincide con los filtros seleccionados.</p>
+  {% endif %}
+</section>
+{% endblock %}

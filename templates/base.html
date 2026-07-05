@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }} · Transaction Lens</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('dashboard') }}">
+      <span class="brand-mark">TL</span>
+      <span>
+        <strong>Transaction Lens</strong>
+        <small>Normalización multifuente</small>
+      </span>
+    </a>
+
+    <nav aria-label="Navegación principal">
+      <a href="{{ url_for('dashboard') }}" class="{{ 'active' if request.endpoint == 'dashboard' else '' }}">Panel</a>
+      <a href="{{ url_for('transactions') }}" class="{{ 'active' if request.endpoint == 'transactions' else '' }}">Válidas</a>
+      <a href="{{ url_for('invalid_transactions') }}" class="{{ 'active' if request.endpoint == 'invalid_transactions' else '' }}">Inválidas</a>
+      <a href="{{ url_for('show_rules') }}" class="{{ 'active' if request.endpoint == 'show_rules' else '' }}">Reglas</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert {{ category }}" role="alert">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    Actividad individual · Normalización y Exploración de Transacciones Multifuente
+  </footer>
+</body>
+</html>

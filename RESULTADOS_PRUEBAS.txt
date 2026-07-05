@@ -1,0 +1,20 @@
+Verificación realizada antes de entregar
+========================================
+
+Comando:
+python -m pytest -q
+
+Resultado:
+.........                                                                [100%]
+9 passed in 0.51s
+
+Cobertura funcional comprobada:
+- Normalización de las tres fuentes.
+- Conversión de centavos y montos localizados.
+- Conversión de zonas horarias a UTC.
+- Separación de inválidos y mensajes de error.
+- Detección de duplicados.
+- Rechazo de raíz JSON incorrecta.
+- Carga de páginas Flask.
+- Filtros y exportaciones.
+- Carga de un archivo JSON desde la interfaz.

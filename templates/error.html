@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="panel centered">
+  <p class="eyebrow">No se pudo completar la operación</p>
+  <h1>{{ title }}</h1>
+  <p>{{ message }}</p>
+  <a class="button" href="{{ url_for('dashboard') }}">Volver al panel</a>
+</section>
+{% endblock %}

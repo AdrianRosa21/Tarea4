@@ -1,0 +1,90 @@
+{
+  "normalized_schema": {
+    "id": "string no vacio",
+    "amount": "numero decimal positivo en unidad monetaria mayor",
+    "currency": "codigo ISO 4217 soportado y en mayusculas",
+    "timestamp": "fecha ISO-8601 normalizada a UTC",
+    "status": "SUCCESS | FAILED | PENDING",
+    "source": "identificador de la fuente detectada"
+  },
+  "sources": {
+    "source_a": {
+      "label": "API Alpha",
+      "signature_fields": ["id", "amount", "currency", "timestamp", "status"],
+      "field_map": {
+        "id": "id",
+        "amount": "amount",
+        "currency": "currency",
+        "timestamp": "timestamp",
+        "status": "status"
+      },
+      "amount_mode": "major",
+      "currency_mode": "field"
+    },
+    "source_b": {
+      "label": "Pasarela Beta",
+      "signature_fields": ["transaction_id", "total", "currency_code", "created_at", "state"],
+      "field_map": {
+        "id": "transaction_id",
+        "amount": "total",
+        "currency": "currency_code",
+        "timestamp": "created_at",
+        "status": "state"
+      },
+      "amount_mode": "minor_100",
+      "currency_mode": "field"
+    },
+    "source_c": {
+      "label": "Comercio Gamma",
+      "signature_fields": ["ref", "amount", "date", "result"],
+      "field_map": {
+        "id": "ref",
+        "amount": "amount",
+        "currency": null,
+        "timestamp": "date",
+        "status": "result"
+      },
+      "amount_mode": "localized_major",
+      "currency_mode": "amount_symbol"
+    }
+  },
+  "status_mapping": {
+    "SUCCESS": ["success", "completed", "complete", "ok", "approved", "paid"],
+    "FAILED": ["failed", "error", "declined", "rejected", "cancelled", "canceled"],
+    "PENDING": ["pending", "processing", "in_progress", "in-progress", "queued"]
+  },
+  "supported_currencies": ["USD", "EUR", "GBP"],
+  "currency_aliases": {
+    "usd": "USD",
+    "us$": "USD",
+    "dollar": "USD",
+    "dollars": "USD",
+    "dolar": "USD",
+    "dolares": "USD",
+    "eur": "EUR",
+    "euro": "EUR",
+    "euros": "EUR",
+    "gbp": "GBP",
+    "pound": "GBP",
+    "pounds": "GBP",
+    "libra": "GBP",
+    "libras": "GBP"
+  },
+  "currency_symbols": {
+    "$": "USD",
+    "€": "EUR",
+    "£": "GBP"
+  },
+  "date_formats": [
+    "%Y-%m-%d %H:%M:%S",
+    "%d/%m/%Y %H:%M",
+    "%Y/%m/%d %H:%M:%S",
+    "%m-%d-%Y %I:%M %p"
+  ],
+  "validation": {
+    "minimum_amount": 0.01,
+    "assume_timezone_for_naive_dates": "UTC",
+    "keep_invalid_records": true,
+    "duplicate_key": ["source", "id"]
+  }
+}

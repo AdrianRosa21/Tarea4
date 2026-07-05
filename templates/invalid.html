@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-heading">
+  <div>
+    <p class="eyebrow">Trazabilidad</p>
+    <h1>Registros inválidos</h1>
+    <p>Mostrando {{ invalid | length }} de {{ total_invalid }} registros separados.</p>
+  </div>
+  <a class="button" href="{{ url_for('export_invalid_json') }}">Exportar JSON</a>
+</section>
+
+<section class="panel">
+  <form class="filters compact" method="get">
+    <label>
+      Buscar error o contenido
+      <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Ej. moneda">
+    </label>
+    <label>
+      Fuente detectada
+      <select name="source">
+        <option value="">Todas</option>
+        {% for key, config in sources.items() %}
+          <option value="{{ key }}" {{ 'selected' if request.args.get('source') == key else '' }}>{{ config.label }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <div class="filter-actions">
+      <button type="submit">Aplicar</button>
+      <a class="button secondary" href="{{ url_for('invalid_transactions') }}">Limpiar</a>
+    </div>
+  </form>
+</section>
+
+<section class="invalid-list">
+  {% for item in invalid %}
+    <article class="invalid-card">
+      <div class="invalid-header">
+        <div>
+          <p class="eyebrow">Registro #{{ item.index }}</p>
+          <h2>{{ sources[item.source].label if item.source else "Fuente no detectada" }}</h2>
+        </div>
+        <span class="status failed">INVALID</span>
+      </div>
+
+      <ul class="error-list">
+        {% for error in item.errors %}
+          <li>{{ error }}</li>
+        {% endfor %}
+      </ul>
+
+      <details>
+        <summary>Ver registro original</summary>
+        <pre>{{ item.raw_data | tojson(indent=2) }}</pre>
+      </details>
+
+      {% if item.normalized_preview %}
+        <details>
+          <summary>Ver intento de normalización</summary>
+          <pre>{{ item.normalized_preview | tojson(indent=2) }}</pre>
+        </details>
+      {% endif %}
+    </article>
+  {% else %}
+    <article class="panel">
+      <p class="empty">No hay registros inválidos que coincidan con la búsqueda.</p>
+    </article>
+  {% endfor %}
+</section>
+{% endblock %}

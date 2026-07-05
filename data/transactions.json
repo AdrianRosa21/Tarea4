@@ -1,0 +1,127 @@
+[
+  {
+    "id": "tx_001",
+    "amount": "100.50",
+    "currency": "USD",
+    "timestamp": "2025-03-10 14:22:00",
+    "status": "completed"
+  },
+  {
+    "transaction_id": 204,
+    "total": 10050,
+    "currency_code": "usd",
+    "created_at": "10/03/2025 14:22",
+    "state": "OK"
+  },
+  {
+    "ref": "A-77",
+    "amount": "€99,99",
+    "date": "2025-03-10T14:22:00Z",
+    "result": "success"
+  },
+  {
+    "id": "tx_002",
+    "amount": 45.75,
+    "currency": "gbp",
+    "timestamp": "2025-03-11T09:15:00+01:00",
+    "status": "processing"
+  },
+  {
+    "transaction_id": "B-205",
+    "total": 2599,
+    "currency_code": "US$",
+    "created_at": "2025/03/11 08:30:00",
+    "state": "declined"
+  },
+  {
+    "ref": "A-78",
+    "amount": "$1,250.50",
+    "date": "03-12-2025 04:45 PM",
+    "result": "pending"
+  },
+  {
+    "id": "tx_missing_currency",
+    "amount": "30.00",
+    "timestamp": "2025-03-12 10:00:00",
+    "status": "completed"
+  },
+  {
+    "transaction_id": 206,
+    "total": -500,
+    "currency_code": "USD",
+    "created_at": "10/03/2025 15:00",
+    "state": "OK"
+  },
+  {
+    "ref": "A-79",
+    "amount": "€45,00",
+    "date": "ayer a las tres",
+    "result": "success"
+  },
+  {
+    "code": "desconocida",
+    "value": 19
+  },
+  "esto no es un objeto JSON",
+  {
+    "id": "tx_003",
+    "amount": "500",
+    "currency": "JPY",
+    "timestamp": "2025-03-13T10:00:00Z",
+    "status": "paid"
+  },
+  {
+    "transaction_id": 207,
+    "total": 1250,
+    "currency_code": "EUR",
+    "created_at": "13/03/2025 11:00",
+    "state": "mystery"
+  },
+  {
+    "ref": "A-80",
+    "amount": "€abc",
+    "date": "2025-03-13T11:30:00Z",
+    "result": "success"
+  },
+  {
+    "id": "tx_001",
+    "amount": "10.00",
+    "currency": "USD",
+    "timestamp": "2025-03-14T10:00:00Z",
+    "status": "completed"
+  },
+  {
+    "transaction_id": "B-208",
+    "total": 98765,
+    "currency_code": "euros",
+    "created_at": "2025-03-14T12:00:00Z",
+    "state": "approved"
+  },
+  {
+    "ref": "A-81",
+    "amount": "£75.00",
+    "date": "2025-03-14 13:30:00",
+    "result": "rejected"
+  },
+  {
+    "id": "tx_004",
+    "amount": "0.01",
+    "currency": "dolares",
+    "timestamp": "2025-03-15 08:00:00",
+    "status": "queued"
+  },
+  {
+    "transaction_id": "B-209",
+    "total": 0,
+    "currency_code": "USD",
+    "created_at": "15/03/2025 09:00",
+    "state": "OK"
+  },
+  {
+    "id": null,
+    "amount": "88.25",
+    "currency": "USD",
+    "timestamp": "2025-03-15T10:00:00Z",
+    "status": "success"
+  }
+]

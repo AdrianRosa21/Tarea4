@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Conjunto activo</p>
+    <h1>Explorador de transacciones</h1>
+    <p>
+      Archivo: <strong>{{ result.filename }}</strong>. Los registros inválidos se
+      conservan por separado para mantener trazabilidad.
+    </p>
+  </div>
+
+  <div class="upload-panel">
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+      <label for="json_file">Procesar otro archivo JSON</label>
+      <input id="json_file" name="json_file" type="file" accept=".json,application/json" required>
+      <button type="submit">Cargar y normalizar</button>
+    </form>
+    <form action="{{ url_for('reset_data') }}" method="post">
+      <button class="button secondary" type="submit">Restaurar demo</button>
+    </form>
+  </div>
+</section>
+
+<section class="metric-grid" aria-label="Métricas generales">
+  <article class="metric">
+    <span>Total procesadas</span>
+    <strong>{{ metrics.total_processed }}</strong>
+    <small>100 % del archivo</small>
+  </article>
+  <article class="metric success-card">
+    <span>Válidas</span>
+    <strong>{{ metrics.valid_count }}</strong>
+    <small>{{ metrics.valid_percentage }} %</small>
+  </article>
+  <article class="metric error-card">
+    <span>Inválidas</span>
+    <strong>{{ metrics.invalid_count }}</strong>
+    <small>{{ metrics.invalid_percentage }} %</small>
+  </article>
+  <article class="metric">
+    <span>Fuentes detectadas</span>
+    <strong>{{ metrics.source_counts | length }}</strong>
+    <small>de {{ source_labels | length }} configuradas</small>
+  </article>
+</section>
+
+<section class="two-columns">
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <p class="eyebrow">Distribución</p>
+        <h2>Conteo por estado</h2>
+      </div>
+    </div>
+    {% if metrics.status_counts %}
+      <div class="stat-list">
+        {% for status, count in metrics.status_counts.items() %}
+          <div>
+            <span class="status {{ status | lower }}">{{ status }}</span>
+            <strong>{{ count }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty">No existen transacciones válidas.</p>
+    {% endif %}
+  </article>
+
+  <article class="panel">
+    <div class="panel-header">
+      <div>
+        <p class="eyebrow">Importes válidos</p>
+        <h2>Totales por moneda</h2>
+      </div>
+    </div>
+    {% if metrics.totals_by_currency %}
+      <div class="stat-list">
+        {% for currency, total in metrics.totals_by_currency.items() %}
+          <div>
+            <span>{{ currency }}</span>
+            <strong>{{ "%.2f" | format(total) }}</strong>
+          </div>
+        {% endfor %}
+      </div>
+      <p class="hint">No se mezclan monedas ni se aplican tasas de cambio.</p>
+    {% else %}
+      <p class="empty">No existen montos válidos para totalizar.</p>
+    {% endif %}
+  </article>
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Vista rápida</p>
+      <h2>Últimas transacciones válidas</h2>
+    </div>
+    <a class="button secondary" href="{{ url_for('transactions') }}">Explorar y filtrar</a>
+  </div>
+
+  {% if recent_valid %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Monto</th>
+            <th>Fecha UTC</th>
+            <th>Estado</th>
+            <th>Fuente</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for item in recent_valid %}
+            <tr>
+              <td><code>{{ item.id }}</code></td>
+              <td>{{ item.currency }} {{ "%.2f" | format(item.amount) }}</td>
+              <td>{{ item.timestamp }}</td>
+              <td><span class="status {{ item.status | lower }}">{{ item.status }}</span></td>
+              <td>{{ source_labels[item.source] }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p class="empty">No hay transacciones válidas.</p>
+  {% endif %}
+</section>
+
+<section class="panel">
+  <div class="panel-header">
+    <div>
+      <p class="eyebrow">Auditoría</p>
+      <h2>Problemas detectados</h2>
+    </div>
+    <a class="button secondary" href="{{ url_for('invalid_transactions') }}">Revisar todos</a>
+  </div>
+  {% if recent_invalid %}
+    <div class="issue-grid">
+      {% for item in recent_invalid %}
+        <article class="issue">
+          <strong>Registro #{{ item.index }}</strong>
+          <span>{{ item.source or "Fuente desconocida" }}</span>
+          <ul>
+            {% for error in item.errors[:2] %}
+              <li>{{ error }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="empty">No se detectaron registros inválidos.</p>
+  {% endif %}
+</section>
+{% endblock %}
