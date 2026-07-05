@@ -1,6 +1,6 @@
 # Nota técnica — Transaction Lens
 
-**Estudiante:** Leonel Alessandro Santamaría Aguiluz  
+**Estudiante:** Rodrigo Adrián Rosa Rivas  
 **Actividad:** Normalización y Exploración de Transacciones Multifuente
 
 ## Decisiones de diseño

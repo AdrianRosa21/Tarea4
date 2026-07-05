@@ -1,7 +1,7 @@
 # Transaction Lens
 ## Normalización y Exploración de Transacciones Multifuente
 
-**Autor:** Leonel Alessandro Santamaría Aguiluz  
+**Autor:** Rodrigo Adrián Rosa Rivas  
 **Tecnología:** Python + Flask  
 **Interfaz:** Web interactiva
 
